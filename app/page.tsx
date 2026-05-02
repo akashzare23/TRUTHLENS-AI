@@ -1,65 +1,65 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-black text-white px-6 py-10">
+      <div className="max-w-6xl mx-auto">
+        <nav className="flex justify-between items-center mb-16">
+          <h1 className="text-2xl font-bold">TruthLens AI</h1>
+          <Link
+            href="/analyze"
+            className="bg-white text-black px-4 py-2 rounded-xl font-medium"
+          >
+            Try Now
+          </Link>
+        </nav>
+
+        <section className="text-center py-24">
+          <h2 className="text-5xl font-bold leading-tight mb-6">
+            Detect Fake News, Scam Claims & Misinformation in Seconds
+          </h2>
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
+            TruthLens AI combines explainable AI risk analysis with official
+            source verification to help users identify suspicious claims.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+          <div className="flex justify-center gap-4">
+            <Link
+              href="/analyze"
+              className="bg-white text-black px-6 py-3 rounded-2xl font-semibold"
+            >
+              Analyze Claim
+            </Link>
+            <a
+              href="#features"
+              className="border border-gray-500 px-6 py-3 rounded-2xl"
+            >
+              Learn More
+            </a>
+          </div>
+        </section>
+
+        <section id="features" className="grid md:grid-cols-3 gap-6 py-16">
+          <div className="bg-zinc-900 p-6 rounded-2xl">
+            <h3 className="text-xl font-semibold mb-2">AI Suspicion Analysis</h3>
+            <p className="text-gray-400">
+              Detect clickbait, emotional manipulation, urgency, and scam-like language.
+            </p>
+          </div>
+          <div className="bg-zinc-900 p-6 rounded-2xl">
+            <h3 className="text-xl font-semibold mb-2">Claim Extraction</h3>
+            <p className="text-gray-400">
+              Automatically identifies the organization, topic, amount, and core claim.
+            </p>
+          </div>
+          <div className="bg-zinc-900 p-6 rounded-2xl">
+            <h3 className="text-xl font-semibold mb-2">Official Verification</h3>
+            <p className="text-gray-400">
+              Cross-checks claims against mapped official websites and trusted digital sources.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
